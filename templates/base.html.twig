@@ -2,16 +2,28 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        <title>{% block title %}Ігровий Блог{% endblock %}</title>
+       
+        <script src="https://cdn.tailwindcss.com"></script>
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="bg-slate-100 text-gray-800 font-sans">
+        
+        
+        <nav class="bg-indigo-900 text-white p-4 shadow-md">
+            <div class="container mx-auto flex gap-6 text-lg">
+                <a href="{{ path('app_home') }}" class="hover:text-indigo-300">Головна</a>
+                <a href="{{ path('app_catalog') }}" class="hover:text-indigo-300">Каталог</a>
+                <a href="{{ path('app_contact') }}" class="hover:text-indigo-300">Запропонувати гру</a>
+            </div>
+        </nav>
+
+        
+        <main class="container mx-auto mt-8 p-6 bg-white shadow-lg rounded-lg min-h-[60vh]">
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="text-center p-4 mt-8 text-gray-500">
+            &copy; Лабораторна робота №2. 2026
+        </footer>
     </body>
 </html>

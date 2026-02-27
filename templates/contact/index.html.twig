@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Запропонувати гру{% endblock %}
+
+{% block body %}
+    <div class="max-w-xl mx-auto mt-8">
+        <h1 class="text-3xl font-bold mb-6 text-indigo-800 text-center">Запропонувати гру на огляд</h1>
+
+       
+        {% for message in app.flashes('success') %}
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6 text-center font-bold">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+   
+        <div class="bg-slate-50 p-6 rounded-xl border-2 border-gray-100 shadow-sm">
+            {{ form_start(form) }}
+                <div class="mb-2">
+                    {{ form_label(form.name, null, {'label_attr': {'class': 'block text-gray-700 font-bold mb-2'}}) }}
+                    {{ form_widget(form.name) }}
+                </div>
+                <div class="mb-2">
+                    {{ form_label(form.email, null, {'label_attr': {'class': 'block text-gray-700 font-bold mb-2'}}) }}
+                    {{ form_widget(form.email) }}
+                </div>
+                <div class="mb-2">
+                    {{ form_label(form.message, null, {'label_attr': {'class': 'block text-gray-700 font-bold mb-2'}}) }}
+                    {{ form_widget(form.message) }}
+                </div>
+                <div class="text-center mt-4">
+                    {{ form_widget(form.submit) }}
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
