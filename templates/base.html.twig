@@ -9,14 +9,32 @@
     <body class="bg-slate-100 text-gray-800 font-sans">
         
         
-        <nav class="bg-indigo-900 text-white p-4 shadow-md">
-            <div class="container mx-auto flex gap-6 text-lg">
-                <a href="{{ path('app_home') }}" class="hover:text-indigo-300">Головна</a>
-                <a href="{{ path('app_catalog') }}" class="hover:text-indigo-300">Каталог</a>
-                <a href="{{ path('app_contact') }}" class="hover:text-indigo-300">Запропонувати гру</a>
-            </div>
-        </nav>
+   
+<nav class="bg-indigo-900 text-white p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center text-lg">
+        
 
+        <div class="flex gap-6">
+            <a href="{{ path('app_home') }}" class="hover:text-indigo-300">Головна</a>
+            <a href="{{ path('app_catalog') }}" class="hover:text-indigo-300">Каталог оглядів</a>
+            <a href="{{ path('app_contact') }}" class="hover:text-indigo-300">Запропонувати гру</a>
+        </div>
+
+      
+        <div class="flex gap-4 text-sm items-center">
+            {% if app.user %}
+               
+                <span class="text-indigo-300 font-bold">Привіт, {{ app.user.email }}!</span>
+                <a href="{{ path('app_logout') }}" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded transition">Вийти</a>
+            {% else %}
+                
+                <a href="{{ path('app_login') }}" class="hover:text-indigo-300 mt-1">Увійти</a>
+                <a href="{{ path('app_register') }}" class="bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded border border-indigo-400 transition">Реєстрація</a>
+            {% endif %}
+        </div>
+        
+    </div>
+</nav>
         
         <main class="container mx-auto mt-8 p-6 bg-white shadow-lg rounded-lg min-h-[60vh]">
             {% block body %}{% endblock %}

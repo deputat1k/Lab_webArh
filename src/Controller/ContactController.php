@@ -13,9 +13,13 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
 class ContactController extends AbstractController
 {
     #[Route('/contact', name: 'app_contact')]
+    #[IsGranted('ROLE_USER')]
+    
     public function index(Request $request, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createFormBuilder()

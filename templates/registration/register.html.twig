@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Реєстрація{% endblock %}
+
+{% block body %}
+    <div class="max-w-md mx-auto mt-10 bg-white p-8 border border-gray-100 rounded-xl shadow-lg">
+        <h1 class="text-3xl font-bold mb-6 text-indigo-800 text-center">Створити акаунт</h1>
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm) }}
+            <div class="mb-4">
+                {{ form_label(registrationForm.email, 'Ваш Email', {'label_attr': {'class': 'block text-gray-700 font-bold mb-2'}}) }}
+                {{ form_widget(registrationForm.email, {'attr': {'class': 'border p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-indigo-500'}}) }}
+            </div>
+            
+            <div class="mb-4">
+                {{ form_label(registrationForm.plainPassword, 'Пароль', {'label_attr': {'class': 'block text-gray-700 font-bold mb-2'}}) }}
+                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'border p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-indigo-500'}}) }}
+            </div>
+            
+            <div class="mb-6 flex items-center">
+                {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'mr-2 cursor-pointer'}}) }}
+                {{ form_label(registrationForm.agreeTerms, 'Я погоджуюсь з правилами', {'label_attr': {'class': 'text-gray-700 text-sm cursor-pointer'}}) }}
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded hover:bg-indigo-700 transition duration-200">
+                Зареєструватися
+            </button>
+        {{ form_end(registrationForm) }}
+    </div>
+{% endblock %}
