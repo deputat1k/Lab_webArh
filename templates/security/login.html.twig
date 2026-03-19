@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block body %}
+    <div class="max-w-md mx-auto mt-10 bg-white p-8 border border-gray-100 rounded-xl shadow-lg">
+        <form method="post">
+            {% if error %}
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div class="mb-4 text-gray-700 text-center">
+                    Ви увійшли як <span class="font-bold">{{ app.user.userIdentifier }}</span>. 
+                    <br><br>
+                    <a href="{{ path('app_logout') }}" class="text-red-500 font-bold hover:underline">Вийти з акаунту</a>
+                </div>
+            {% else %}
+                <h1 class="text-3xl font-bold mb-6 text-indigo-800 text-center">Вхід в систему</h1>
+
+                <div class="mb-4">
+                    <label for="username" class="block text-gray-700 font-bold mb-2">Email</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="border p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" autocomplete="email" required autofocus>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 font-bold mb-2">Пароль</label>
+                    <input type="password" name="_password" id="password" class="border p-2 w-full rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button class="w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded hover:bg-indigo-700 transition duration-200" type="submit">
+                    Увійти
+                </button>
+            {% endif %}
+        </form>
+    </div>
+{% endblock %}
